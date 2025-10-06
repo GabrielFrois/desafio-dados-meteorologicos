@@ -14,7 +14,7 @@ function loadMeteorologicalData(): Meteo[] {
     }
 
     const worksheet = workbook.Sheets[sheetName];
-    const rawData = xlsx.utils.sheet_to_json<RawMeteoData>(worksheet);
+    const rawData = xlsx.utils.sheet_to_json<RawMeteoData>(worksheet, { raw: true });
     const meteoData = rawData.map(row => new Meteo(row));
 
     return meteoData;
